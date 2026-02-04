@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="App de treino de musculação offline">
+  <meta name="theme-color" content="#4ea1ff">
+  <title>Treino Academia</title>
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Ícones para iOS -->
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <main>
+    
+    <!-- Tela: Home (Lista de Treinos) -->
+    <section class="screen is-active" id="screen-home">
+      
+      <!-- Cabeçalho Hero -->
+      <header class="hero-header">
+        <button class="hero-header__left" id="btnProfile" aria-label="Perfil">
+          <div class="avatar-ring">
+            <div class="avatar-ring__glow"></div>
+            <img src="assets/img/icon-192.png" alt="Perfil" class="avatar">
+          </div>
+          <div class="hero-header__text">
+            <span class="hero-header__greeting">Olá,</span>
+            <strong class="hero-header__name">Atleta</strong>
+          </div>
+        </button>
+        <div class="hero-header__right">
+          <button class="icon-badge" id="btnNotifications" aria-label="Notificações">
+            <span class="icon-badge__icon">🔔</span>
+          </button>
+          <button class="icon-badge streak" id="btnStreak" aria-label="Ofensiva">
+            <span class="icon-badge__icon">🔥</span>
+            <span class="icon-badge__count">7</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Card Hero - Destaque Principal -->
+      <div class="hero-card">
+        <div class="hero-card__bg"></div>
+        <div class="hero-card__scan-lines"></div>
+        <div class="hero-card__glow"></div>
+        <div class="hero-card__content">
+          <span class="hero-card__label">TREINO DE HOJE</span>
+          <h2 class="hero-card__title">SUPERIORES FORÇA</h2>
+          <div class="hero-card__meta">
+            <span>45 min</span>
+            <span class="hero-card__dot">•</span>
+            <span>Intensidade Alta</span>
+          </div>
+          <button class="hero-btn" id="heroStartBtn">
+            <span class="hero-btn__text">INICIAR SESSÃO</span>
+            <div class="hero-btn__particles"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Status Rápido -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-item__value" data-counter="1250">0</span>
+          <span class="stat-item__label">Kcal Queimadas</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-item__value" data-counter="180">0</span>
+          <span class="stat-item__label">Min na Semana</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-item__value" data-counter="75">0</span>
+          <span class="stat-item__label">Peso Atual (kg)</span>
+        </div>
+      </div>
+
+      <!-- Seção Recomendado (Carrossel) -->
+      <div class="section">
+        <h3 class="section__title">Recomendado pela IA Fire</h3>
+        <div class="carousel">
+          <div class="carousel__item">
+            <div class="carousel__img">🧘</div>
+            <span class="carousel__label">Recuperação: Yoga Flex</span>
+          </div>
+          <div class="carousel__item">
+            <div class="carousel__img">💪</div>
+            <span class="carousel__label">Desafio: Abdominal 10min</span>
+          </div>
+          <div class="carousel__item">
+            <div class="carousel__img">🏃</div>
+            <span class="carousel__label">Cardio: Sprint HIIT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categorias (Grade) -->
+      <div class="section">
+        <h3 class="section__title">Navegar por Músculo</h3>
+        <div class="category-grid" id="workoutList">
+          <div class="category-card" data-workout-id="treino-a">
+            <div class="category-card__icon">💪</div>
+            <span class="category-card__label">Peito, Ombro, Tríceps</span>
+            <div class="category-card__ripple"></div>
+          </div>
+          <div class="category-card" data-workout-id="treino-b">
+            <div class="category-card__icon">🔱</div>
+            <span class="category-card__label">Costas, Bíceps</span>
+            <div class="category-card__ripple"></div>
+          </div>
+          <div class="category-card" data-workout-id="treino-c">
+            <div class="category-card__icon">🦵</div>
+            <span class="category-card__label">Pernas, Glúteos</span>
+            <div class="category-card__ripple"></div>
+          </div>
+          <div class="category-card" data-workout-id="cardio">
+            <div class="category-card__icon">❤️</div>
+            <span class="category-card__label">Cardio Intenso</span>
+            <div class="category-card__ripple"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela: Treino (Lista de Exercícios) -->
+    <section class="screen" id="screen-workout">
+      <div class="card">
+        <div class="card__header">
+          <button class="icon-btn" data-back aria-label="Voltar">←</button>
+          <h2 id="workoutTitle">Treino A</h2>
+        </div>
+        
+        <div class="list" id="exerciseList">
+          <div class="list__item" data-open-exercise="Supino Reto">
+            <div class="list__title">Supino Reto</div>
+            <div class="list__sub">4 séries • 8-12 reps</div>
+          </div>
+          <div class="list__item" data-open-exercise="Desenvolvimento">
+            <div class="list__title">Desenvolvimento</div>
+            <div class="list__sub">3 séries • 10-12 reps</div>
+          </div>
+          <div class="list__item" data-open-exercise="Tríceps Testa">
+            <div class="list__title">Tríceps Testa</div>
+            <div class="list__sub">3 séries • 12-15 reps</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela: Exercício (Registro de Séries) -->
+    <section class="screen" id="screen-exercise">
+      <div class="card">
+        <div class="card__header">
+          <button class="icon-btn" data-back aria-label="Voltar">←</button>
+          <h2 id="exerciseTitle">Supino Reto</h2>
+        </div>
+        
+        <div class="exercise__media">
+          <img id="exerciseImg" src="assets/img/placeholder-exercicio.jpg" alt="Exercício">
+          <button class="btn btn-secondary" id="btnExpandImg">Ver Imagem Maior</button>
+        </div>
+        
+        <div class="exercise__sets">
+          <h3>Registrar Séries</h3>
+          
+          <label class="field">
+            <span>Carga (kg)</span>
+            <input type="number" inputmode="decimal" placeholder="Ex: 40" id="inputWeight" />
+          </label>
+          
+          <label class="field">
+            <span>Repetições</span>
+            <input type="number" inputmode="numeric" placeholder="Ex: 10" id="inputReps" />
+          </label>
+          
+          <button class="btn" id="btnSaveSet">Salvar Série</button>
+          
+          <div class="list" id="setsList">
+            <div class="list__item is-static">
+              <div class="list__title">Série 1</div>
+              <div class="list__sub">40kg • 10 reps</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Timer de descanso (será implementado na Etapa 10) -->
+        <div class="rest">
+          <div class="rest__label">Descanso</div>
+          <div class="rest__time">01:00</div>
+          <div class="rest__bar">
+            <div class="rest__barFill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela: Histórico -->
+    <section class="screen" id="screen-history">
+      <div class="card">
+        <div class="card__header">
+          <h2>Histórico</h2>
+        </div>
+        
+        <div class="list">
+          <div class="list__item is-static">
+            <div class="list__title">01/02/2026</div>
+            <div class="list__sub">Treino A • 6 exercícios • 18 séries</div>
+          </div>
+          <div class="list__item is-static">
+            <div class="list__title">30/01/2026</div>
+            <div class="list__sub">Treino B • 5 exercícios • 15 séries</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela: Ajustes -->
+    <section class="screen" id="screen-settings">
+      <div class="card">
+        <div class="card__header">
+          <h2>Ajustes</h2>
+        </div>
+        
+        <label class="field">
+          <span>Descanso padrão (segundos)</span>
+          <input type="number" inputmode="numeric" placeholder="Ex: 60" value="60" id="inputRestDefault" />
+        </label>
+        
+        <label class="field">
+          <span>Som (beep) ligado</span>
+          <select id="selectBeep">
+            <option value="on" selected>Ligado</option>
+            <option value="off">Desligado</option>
+          </select>
+        </label>
+        
+        <p class="hint">Esses valores serão salvos localmente nas próximas etapas.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Tabbar de navegação -->
+  <nav class="tabbar">
+    <button class="tabbar__btn is-active" data-screen="screen-home">
+      <div class="tabbar__glow"></div>
+      <span class="tabbar__icon">🏠</span>
+      <span class="tabbar__label">Home</span>
+    </button>
+    <button class="tabbar__btn" data-screen="screen-workout">
+      <div class="tabbar__glow"></div>
+      <span class="tabbar__icon">🎯</span>
+      <span class="tabbar__label">Explorar</span>
+    </button>
+    <button class="tabbar__btn" data-screen="screen-history">
+      <div class="tabbar__glow"></div>
+      <span class="tabbar__icon">📊</span>
+      <span class="tabbar__label">Estatísticas</span>
+    </button>
+    <button class="tabbar__btn" data-screen="screen-settings">
+      <div class="tabbar__glow"></div>
+      <span class="tabbar__icon">⚙️</span>
+      <span class="tabbar__label">Perfil</span>
+    </button>
+    <div class="tabbar__orb"></div>
+  </nav>
+
+  <!-- Modal simples para imagem expandida -->
+  <dialog class="modal" id="imgModal">
+    <div class="modal__header">
+      <strong id="modalTitle">Imagem</strong>
+      <button class="icon-btn" id="btnCloseModal" aria-label="Fechar">✕</button>
+    </div>
+    <img id="modalImg" alt="Imagem expandida" />
+  </dialog>
+
+  <!-- JS principal -->
+  <script src="js/data.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
